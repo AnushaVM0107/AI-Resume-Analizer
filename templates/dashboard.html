@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Recruitment Intelligence Platform</title>
+<script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body class="bg-black text-white overflow-x-hidden">
+
+    <div class="flex min-h-screen">
+
+        <!-- SIDEBAR -->
+
+        <div class="w-80 bg-slate-950 border-r border-slate-800 p-8">
+
+            <!-- LOGO -->
+
+            <div class="mb-14">
+
+                <h1 class="text-4xl font-black text-cyan-400">
+                    HireAI
+                </h1>
+
+                <p class="text-gray-500 mt-2">
+                    Recruitment Intelligence Platform
+                </p>
+
+            </div>
+
+            <!-- NAVIGATION -->
+             
+
+            <div class="space-y-7">
+
+                <a href="/dashboard"
+                   class="flex items-center gap-4 bg-cyan-500 p-5 rounded-2xl text-xl font-semibold">
+
+                    Dashboard
+
+                </a>
+
+                <a href="#upload"
+                   class="flex items-center gap-4 bg-slate-900 hover:bg-slate-800 p-5 rounded-2xl text-xl transition">
+
+                    Upload Resume
+
+                </a>
+
+                <a href="#analytics"
+                   class="flex items-center gap-4 bg-slate-900 hover:bg-slate-800 p-5 rounded-2xl text-xl transition">
+
+                    Analytics
+
+                </a>
+
+                <a href="#history"
+                   class="flex items-center gap-4 bg-slate-900 hover:bg-slate-800 p-5 rounded-2xl text-xl transition">
+
+                    Resume History
+
+                </a>
+                <a href="/admin"
+                class="flex items-center gap-4 bg-purple-500 hover:bg-purple-400 px-6 py-3 rounded-2xl text-lg font-bold transition">
+
+                 Admin Panel
+
+                 </a>
+
+
+                 <a href="/resume-builder"
+                class="flex items-center gap-4 bg-green-500 hover:bg-green-400 px-6 py-3 rounded-2xl text-lg font-bold transition">
+
+                 AI Resume Builder
+
+                </a>
+                <a href="/jobs"
+class="flex items-center gap-4 bg-yellow-500 hover:bg-yellow-400 px-6 py-3 rounded-2xl text-lg font-bold transition">
+
+    Live Jobs
+
+</a>
+
+                <a href="/logout"
+                   class="flex items-center gap-4 bg-red-500 hover:bg-red-400 p-5 rounded-2xl text-xl transition">
+
+                    Logout
+
+                </a>
+
+            </div>
+
+            <!-- PLATFORM INFO -->
+
+            <div class="mt-16 bg-slate-900 p-6 rounded-3xl">
+
+                <h2 class="text-2xl font-bold mb-4">
+                    Platform Status
+                </h2>
+
+                <div class="space-y-4">
+
+                    <div class="flex justify-between">
+
+                        <span class="text-gray-400">
+                            ATS Engine
+                        </span>
+
+                        <span class="text-green-400">
+                            Active
+                        </span>
+
+                    </div>
+
+                    <div class="flex justify-between">
+
+                        <span class="text-gray-400">
+                            AI Analysis
+                        </span>
+
+                        <span class="text-green-400">
+                            Running
+                        </span>
+
+                    </div>
+
+                    <div class="flex justify-between">
+
+                        <span class="text-gray-400">
+                            Recruiter Mode
+                        </span>
+
+                        <span class="text-cyan-400">
+                            Enabled
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- MAIN CONTENT -->
+
+        <div class="flex-1 p-10">
+
+            <!-- TOP HEADER -->
+
+            <div class="flex justify-between items-center mb-12">
+
+                <div>
+
+                    <h2 class="text-6xl font-black mb-3">
+                        Recruitment Dashboard
+                    </h2>
+
+                    <p class="text-gray-400 text-xl">
+                        AI-powered ATS analysis and hiring intelligence
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- STATS -->
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+
+                <!-- TOTAL -->
+
+                <div class="bg-gradient-to-br from-slate-900 to-slate-800 p-8 rounded-3xl shadow-2xl">
+
+                    <p class="text-gray-400 text-xl mb-4">
+                        Total Resumes
+                    </p>
+
+                    <h3 class="text-6xl font-black text-cyan-400">
+                        {{ resumes|length }}
+                    </h3>
+
+                </div>
+
+                <!-- AVG SCORE -->
+
+                <div class="bg-gradient-to-br from-slate-900 to-slate-800 p-8 rounded-3xl shadow-2xl">
+
+                    <p class="text-gray-400 text-xl mb-4">
+                        Average ATS
+                    </p>
+
+                    <h3 class="text-6xl font-black text-green-400">
+
+                        {% if resumes|length > 0 %}
+
+                            {{
+                                (
+                                    resumes
+                                    | map(attribute='score')
+                                    | sum
+                                    // resumes|length
+                                )
+                            }}
+
+                        {% else %}
+
+                            0
+
+                        {% endif %}
+
+                    </h3>
+
+                </div>
+
+                <!-- BEST -->
+
+                <div class="bg-gradient-to-br from-slate-900 to-slate-800 p-8 rounded-3xl shadow-2xl">
+
+                    <p class="text-gray-400 text-xl mb-4">
+                        Best Score
+                    </p>
+
+                    <h3 class="text-6xl font-black text-pink-400">
+
+                        {% if resumes|length > 0 %}
+
+                            {{
+                                resumes
+                                | map(attribute='score')
+                                | max
+                            }}
+
+                        {% else %}
+
+                            0
+
+                        {% endif %}
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+            <!-- ANALYTICS -->
+
+            <div id="analytics"
+                 class="bg-slate-950 border border-slate-800 p-10 rounded-3xl mb-12">
+
+                <div class="flex justify-between items-center mb-8">
+
+                    <div>
+
+                        <h2 class="text-4xl font-bold mb-2">
+                            ATS Analytics
+                        </h2>
+
+                        <p class="text-gray-400">
+                            Resume performance tracking
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <canvas id="atsChart"></canvas>
+
+            </div>
+
+            <!-- UPLOAD SECTION -->
+
+            <div id="upload"
+                 class="bg-slate-950 border border-slate-800 p-10 rounded-3xl mb-12">
+
+                <h2 class="text-4xl font-bold mb-8">
+                    Upload Resume
+                </h2>
+
+                <form action="/analyze"
+                      method="POST"
+                      enctype="multipart/form-data">
+
+                    <!-- RESUME -->
+
+                    <div class="border-2 border-dashed border-cyan-400 rounded-3xl p-20 text-center mb-8 hover:bg-slate-900 transition">
+
+                        <input type="file"
+                               name="resume"
+                               required
+                               class="mb-6 text-lg">
+
+                        <p class="text-2xl text-gray-300">
+                            Upload PDF Resume
+                        </p>
+
+                        <p class="text-gray-500 mt-2">
+                            AI will analyze ATS compatibility
+                        </p>
+
+                    </div>
+
+                    <!-- JOB DESCRIPTION -->
+
+                    <div class="mb-8">
+
+                        <label class="text-3xl font-bold block mb-5">
+
+                            Job Description
+
+                        </label>
+
+                        <textarea
+                            name="job_description"
+                            rows="10"
+                            placeholder="Paste Job Description Here..."
+                            class="w-full bg-slate-900 border border-slate-700 p-6 rounded-3xl text-lg outline-none focus:border-cyan-400"></textarea>
+
+                    </div>
+
+                    <!-- BUTTON -->
+
+                    <button type="submit"
+                            class="bg-cyan-500 hover:bg-cyan-400 px-12 py-5 rounded-2xl text-2xl font-bold transition">
+
+                        Analyze Resume
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- HISTORY -->
+
+            <div id="history">
+
+                <div class="flex justify-between items-center mb-10">
+
+                    <div>
+
+                        <h2 class="text-5xl font-black mb-2">
+                            Resume History
+                        </h2>
+
+                        <p class="text-gray-400">
+                            Previous AI recruitment analysis
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                    {% for resume in resumes %}
+
+                    <div class="bg-slate-950 border border-slate-800 p-8 rounded-3xl hover:border-cyan-400 hover:scale-[1.02] transition duration-300">
+
+                        <!-- TOP -->
+
+                        <div class="flex justify-between items-center mb-6">
+
+                            <div>
+
+                                <h3 class="text-2xl font-bold text-cyan-400 truncate">
+
+                                    {{ resume.filename }}
+
+                                </h3>
+
+                                <p class="text-gray-500 mt-2">
+                                    AI Recruitment Analysis
+                                </p>
+
+                            </div>
+
+                            <div class="bg-cyan-500 w-20 h-20 rounded-2xl flex items-center justify-center">
+
+                                <span class="text-2xl font-black">
+
+                                    {{ resume.score }}
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- SKILLS -->
+
+                        <div class="flex flex-wrap gap-3">
+
+                            {% for skill in resume.skills.split(',') %}
+
+                                {% if skill.strip() != "" %}
+
+                                <span class="bg-slate-800 px-4 py-2 rounded-xl">
+
+                                    {{ skill }}
+
+                                </span>
+
+                                {% endif %}
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CHART -->
+
+    <script>
+
+        const ctx = document.getElementById('atsChart');
+
+        new Chart(ctx, {
+
+            type: 'line',
+
+            data: {
+
+                labels: [
+
+                    {% for resume in resumes %}
+
+                        "{{ resume.filename[:10] }}",
+
+                    {% endfor %}
+
+                ],
+
+                datasets: [{
+
+                    label: 'ATS Score',
+
+                    data: [
+
+                        {% for resume in resumes %}
+
+                            {{ resume.score }},
+
+                        {% endfor %}
+
+                    ],
+
+                    borderWidth: 4,
+
+                    tension: 0.4
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                plugins: {
+
+                    legend: {
+
+                        labels: {
+
+                            color: 'white'
+
+                        }
+
+                    }
+
+                },
+
+                scales: {
+
+                    x: {
+
+                        ticks: {
+
+                            color: 'white'
+
+                        }
+
+                    },
+
+                    y: {
+
+                        ticks: {
+
+                            color: 'white'
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

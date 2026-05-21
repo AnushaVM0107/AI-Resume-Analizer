@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Professional AI Resume Builder</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="bg-gradient-to-br from-slate-950 via-black to-slate-900 text-white min-h-screen overflow-x-hidden">
+
+    <!-- BACKGROUND EFFECTS -->
+
+    <div class="cyan-glow top-[-200px] left-[-200px] fixed"></div>
+
+    <div class="purple-glow bottom-[-200px] right-[-200px] fixed"></div>
+
+    <!-- NAVBAR -->
+
+    <nav class="nav-blur sticky top-0 z-50 px-10 py-6 flex justify-between items-center">
+
+        <h1 class="text-4xl font-black gradient-text">
+            AI Resume Builder
+        </h1>
+
+        <div class="flex gap-4">
+
+            <a href="/dashboard"
+               class="btn-glow bg-cyan-500 px-6 py-3 rounded-2xl font-bold">
+
+                Dashboard
+
+            </a>
+
+            <button id="templateBtn"
+                    class="btn-glow bg-purple-500 px-6 py-3 rounded-2xl font-bold">
+
+                Change Template
+
+            </button>
+
+        </div>
+
+    </nav>
+
+    <!-- MAIN -->
+
+    <div class="grid lg:grid-cols-2 gap-10 p-10 max-w-[1800px] mx-auto">
+
+        <!-- LEFT SIDE -->
+
+        <div class="premium-card glass p-10 fade-up overflow-y-auto">
+
+            <h2 class="text-5xl font-black mb-3">
+                ATS Resume Builder
+            </h2>
+
+            <p class="text-slate-400 mb-10 text-lg">
+                Create recruiter-grade resumes with live preview and modern ATS formatting.
+            </p>
+
+            <!-- TEMPLATE SELECTOR -->
+
+            <div class="mb-10">
+
+                <label class="block mb-3 text-slate-300 font-semibold">
+                    Resume Template
+                </label>
+
+                <select id="templateSelect"
+                        class="w-full bg-slate-900/80 border border-white/10 p-5 rounded-2xl outline-none">
+
+                    <option value="modern">
+                        Modern ATS
+                    </option>
+
+                    <option value="minimal">
+                        Minimal Professional
+                    </option>
+
+                    <option value="executive">
+                        Executive Style
+                    </option>
+
+                </select>
+
+            </div>
+
+            <form method="POST"
+                  class="space-y-8">
+
+                <!-- NAME -->
+
+                <div>
+
+                    <label class="block mb-3 text-slate-300 font-semibold">
+                        Full Name
+                    </label>
+
+                    <input type="text"
+                           id="name"
+                           placeholder="John Doe"
+                           class="w-full bg-slate-900/80 border border-white/10 p-5 rounded-2xl outline-none">
+
+                </div>
+
+                <!-- ROLE -->
+
+                <div>
+
+                    <label class="block mb-3 text-slate-300 font-semibold">
+                        Professional Role
+                    </label>
+
+                    <input type="text"
+                           id="role"
+                           placeholder="Full Stack Developer"
+                           class="w-full bg-slate-900/80 border border-white/10 p-5 rounded-2xl outline-none">
+
+                </div>
+
+                <!-- EMAIL -->
+
+                <div>
+
+                    <label class="block mb-3 text-slate-300 font-semibold">
+                        Email
+                    </label>
+
+                    <input type="email"
+                           id="email"
+                           placeholder="john@gmail.com"
+                           class="w-full bg-slate-900/80 border border-white/10 p-5 rounded-2xl outline-none">
+
+                </div>
+
+                <!-- PHONE -->
+
+                <div>
+
+                    <label class="block mb-3 text-slate-300 font-semibold">
+                        Phone
+                    </label>
+
+                    <input type="text"
+                           id="phone"
+                           placeholder="+91 9876543210"
+                           class="w-full bg-slate-900/80 border border-white/10 p-5 rounded-2xl outline-none">
+
+                </div>
+
+                <!-- LINKEDIN -->
+
+                <div>
+
+                    <label class="block mb-3 text-slate-300 font-semibold">
+                        LinkedIn
+                    </label>
+
+                    <input type="text"
+                           id="linkedin"
+                           placeholder="linkedin.com/in/profile"
+                           class="w-full bg-slate-900/80 border border-white/10 p-5 rounded-2xl outline-none">
+
+                </div>
+
+                <!-- GITHUB -->
+
+                <div>
+
+                    <label class="block mb-3 text-slate-300 font-semibold">
+                        GitHub
+                    </label>
+
+                    <input type="text"
+                           id="github"
+                           placeholder="github.com/username"
+                           class="w-full bg-slate-900/80 border border-white/10 p-5 rounded-2xl outline-none">
+
+                </div>
+
+                <!-- PORTFOLIO -->
+
+                <div>
+
+                    <label class="block mb-3 text-slate-300 font-semibold">
+                        Portfolio
+                    </label>
+
+                    <input type="text"
+                           id="portfolio"
+                           placeholder="yourportfolio.com"
+                           class="w-full bg-slate-900/80 border border-white/10 p-5 rounded-2xl outline-none">
+
+                </div>
+
+                <!-- SUMMARY -->
+
+                <div>
+
+                    <label class="block mb-3 text-slate-300 font-semibold">
+                        Professional Summary
+                    </label>
+
+                    <textarea id="summary"
+                              rows="6"
+                              placeholder="Motivated full-stack developer with experience in AI, scalable applications, and modern web technologies..."
+                              class="w-full bg-slate-900/80 border border-white/10 p-5 rounded-2xl outline-none leading-8"></textarea>
+
+                </div>
+
+                <!-- SKILLS -->
+
+                <div>
+
+                    <label class="block mb-3 text-slate-300 font-semibold">
+                        Skills
+                    </label>
+
+                    <textarea id="skills"
+                              rows="4"
+                              placeholder="Python, Flask, React.js, SQL, Docker..."
+                              class="w-full bg-slate-900/80 border border-white/10 p-5 rounded-2xl outline-none"></textarea>
+
+                </div>
+
+                <!-- EDUCATION -->
+
+                <div>
+
+                    <label class="block mb-3 text-slate-300 font-semibold">
+                        Education
+                    </label>
+
+                    <textarea id="education"
+                              rows="4"
+                              placeholder="MCA - BIET Davangere..."
+                              class="w-full bg-slate-900/80 border border-white/10 p-5 rounded-2xl outline-none"></textarea>
+
+                </div>
+
+                <!-- PROJECT -->
+
+                <div class="premium-card p-6 border border-white/10 rounded-3xl">
+
+                    <h2 class="text-2xl font-bold mb-6 text-cyan-400">
+                        Featured Project
+                    </h2>
+
+                    <div class="space-y-5">
+
+                        <input type="text"
+                               id="project_title"
+                               placeholder="Project Title"
+                               class="w-full bg-slate-900/80 border border-white/10 p-5 rounded-2xl outline-none">
+
+                        <input type="text"
+                               id="project_stack"
+                               placeholder="Tech Stack"
+                               class="w-full bg-slate-900/80 border border-white/10 p-5 rounded-2xl outline-none">
+
+                        <input type="text"
+                               id="project_github"
+                               placeholder="GitHub Link"
+                               class="w-full bg-slate-900/80 border border-white/10 p-5 rounded-2xl outline-none">
+
+                        <input type="text"
+                               id="project_demo"
+                               placeholder="Live Demo"
+                               class="w-full bg-slate-900/80 border border-white/10 p-5 rounded-2xl outline-none">
+
+                        <textarea id="project_description"
+                                  rows="5"
+                                  placeholder="Describe project impact, ATS features, AI integration..."
+                                  class="w-full bg-slate-900/80 border border-white/10 p-5 rounded-2xl outline-none"></textarea>
+
+                    </div>
+
+                </div>
+
+                <!-- EXPERIENCE -->
+
+                <div>
+
+                    <label class="block mb-3 text-slate-300 font-semibold">
+                        Experience
+                    </label>
+
+                    <textarea id="experience"
+                              rows="5"
+                              placeholder="Describe work experience..."
+                              class="w-full bg-slate-900/80 border border-white/10 p-5 rounded-2xl outline-none"></textarea>
+
+                </div>
+
+                <!-- CERTIFICATIONS -->
+
+                <div>
+
+                    <label class="block mb-3 text-slate-300 font-semibold">
+                        Certifications
+                    </label>
+
+                    <textarea id="certifications"
+                              rows="4"
+                              placeholder="AWS Cloud Practitioner..."
+                              class="w-full bg-slate-900/80 border border-white/10 p-5 rounded-2xl outline-none"></textarea>
+
+                </div>
+
+                <!-- LANGUAGES -->
+
+                <div>
+
+                    <label class="block mb-3 text-slate-300 font-semibold">
+                        Languages
+                    </label>
+
+                    <input type="text"
+                           id="languages"
+                           placeholder="English, Hindi..."
+                           class="w-full bg-slate-900/80 border border-white/10 p-5 rounded-2xl outline-none">
+
+                </div>
+
+                <!-- HOBBIES -->
+
+                <div>
+
+                    <label class="block mb-3 text-slate-300 font-semibold">
+                        Hobbies & Interests
+                    </label>
+
+                    <input type="text"
+                           id="hobbies"
+                           placeholder="AI, Open Source, Chess..."
+                           class="w-full bg-slate-900/80 border border-white/10 p-5 rounded-2xl outline-none">
+
+                </div>
+
+                <!-- BUTTON -->
+
+                <button type="submit"
+                        class="btn-glow w-full bg-cyan-500 hover:bg-cyan-400 p-5 rounded-2xl text-xl font-bold">
+
+                    Generate ATS Resume
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- RIGHT SIDE PREVIEW -->
+
+        <div class="fade-up">
+
+            <div id="resumePreview"
+                 class="bg-white text-black rounded-3xl shadow-2xl p-12 min-h-[1600px] sticky top-28 transition-all duration-500">
+
+                <!-- HEADER -->
+
+                <h1 id="preview-name"
+                    class="text-5xl font-black mb-2">
+
+                    Your Name
+
+                </h1>
+
+                <p id="preview-role"
+                   class="text-xl text-slate-600 mb-6">
+
+                    Professional Role
+
+                </p>
+
+                <!-- CONTACT -->
+
+                <div class="border-b pb-6 mb-8 text-sm text-slate-700 leading-8">
+
+                    <p id="preview-email">your@email.com</p>
+
+                    <p id="preview-phone">+91 9876543210</p>
+
+                    <p>
+                        LinkedIn:
+                        <span id="preview-linkedin">
+                            linkedin.com/in/profile
+                        </span>
+                    </p>
+
+                    <p>
+                        GitHub:
+                        <span id="preview-github">
+                            github.com/profile
+                        </span>
+                    </p>
+
+                    <p>
+                        Portfolio:
+                        <span id="preview-portfolio">
+                            yourportfolio.com
+                        </span>
+                    </p>
+
+                </div>
+
+                <!-- SUMMARY -->
+
+                <div class="mb-8">
+
+                    <h2 class="text-2xl font-bold border-b pb-2 mb-4">
+                        Professional Summary
+                    </h2>
+
+                    <p id="preview-summary"
+                       class="leading-8 text-slate-700">
+
+                        Professional summary...
+
+                    </p>
+
+                </div>
+
+                <!-- SKILLS -->
+
+                <div class="mb-8">
+
+                    <h2 class="text-2xl font-bold border-b pb-2 mb-4">
+                        Skills
+                    </h2>
+
+                    <p id="preview-skills"
+                       class="leading-8 text-slate-700">
+
+                        Python • Flask • SQL
+
+                    </p>
+
+                </div>
+
+                <!-- EDUCATION -->
+
+                <div class="mb-8">
+
+                    <h2 class="text-2xl font-bold border-b pb-2 mb-4">
+                        Education
+                    </h2>
+
+                    <p id="preview-education"
+                       class="leading-8 text-slate-700">
+
+                        MCA - BIET
+
+                    </p>
+
+                </div>
+
+                <!-- PROJECT -->
+
+                <div class="mb-8">
+
+                    <h2 class="text-2xl font-bold border-b pb-2 mb-4">
+                        Projects
+                    </h2>
+
+                    <h3 id="preview-project_title"
+                        class="text-xl font-bold mb-2">
+
+                        AI Resume Analyzer
+
+                    </h3>
+
+                    <p id="preview-project_stack"
+                       class="text-cyan-700 font-semibold mb-2">
+
+                        Python • Flask • AI
+
+                    </p>
+
+                    <p class="text-sm text-blue-700 mb-2">
+
+                        GitHub:
+                        <span id="preview-project_github">
+
+                            github.com/project
+
+                        </span>
+
+                    </p>
+
+                    <p class="text-sm text-green-700 mb-4">
+
+                        Demo:
+                        <span id="preview-project_demo">
+
+                            live-demo.com
+
+                        </span>
+
+                    </p>
+
+                    <p id="preview-project_description"
+                       class="leading-8 text-slate-700 whitespace-pre-line">
+
+                        Project description...
+
+                    </p>
+
+                </div>
+
+                <!-- EXPERIENCE -->
+
+                <div class="mb-8">
+
+                    <h2 class="text-2xl font-bold border-b pb-2 mb-4">
+                        Experience
+                    </h2>
+
+                    <p id="preview-experience"
+                       class="leading-8 text-slate-700 whitespace-pre-line">
+
+                        Experience details...
+
+                    </p>
+
+                </div>
+
+                <!-- CERTIFICATIONS -->
+
+                <div class="mb-8">
+
+                    <h2 class="text-2xl font-bold border-b pb-2 mb-4">
+                        Certifications
+                    </h2>
+
+                    <p id="preview-certifications"
+                       class="leading-8 text-slate-700 whitespace-pre-line">
+
+                        AWS Cloud Practitioner
+
+                    </p>
+
+                </div>
+
+                <!-- LANGUAGES -->
+
+                <div class="mb-8">
+
+                    <h2 class="text-2xl font-bold border-b pb-2 mb-4">
+                        Languages
+                    </h2>
+
+                    <p id="preview-languages"
+                       class="leading-8 text-slate-700">
+
+                        English • Hindi
+
+                    </p>
+
+                </div>
+
+                <!-- HOBBIES -->
+
+                <div>
+
+                    <h2 class="text-2xl font-bold border-b pb-2 mb-4">
+                        Hobbies & Interests
+                    </h2>
+
+                    <p id="preview-hobbies"
+                       class="leading-8 text-slate-700">
+
+                        AI • Open Source • UI Design
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SCRIPT -->
+
+    <script>
+
+        function bindPreview(inputId, previewId){
+
+            const input = document.getElementById(inputId);
+
+            const preview = document.getElementById(previewId);
+
+            input.addEventListener('input', () => {
+
+                preview.innerText = input.value || "";
+
+            });
+        }
+
+        const bindings = [
+
+            ['name','preview-name'],
+            ['role','preview-role'],
+            ['email','preview-email'],
+            ['phone','preview-phone'],
+            ['linkedin','preview-linkedin'],
+            ['github','preview-github'],
+            ['portfolio','preview-portfolio'],
+            ['summary','preview-summary'],
+            ['skills','preview-skills'],
+            ['education','preview-education'],
+            ['project_title','preview-project_title'],
+            ['project_stack','preview-project_stack'],
+            ['project_github','preview-project_github'],
+            ['project_demo','preview-project_demo'],
+            ['project_description','preview-project_description'],
+            ['experience','preview-experience'],
+            ['certifications','preview-certifications'],
+            ['languages','preview-languages'],
+            ['hobbies','preview-hobbies']
+
+        ];
+
+        bindings.forEach(item => {
+
+            bindPreview(item[0], item[1]);
+
+        });
+
+        // TEMPLATE SWITCHING
+
+        const templateSelect = document.getElementById('templateSelect');
+
+        const preview = document.getElementById('resumePreview');
+
+        templateSelect.addEventListener('change', () => {
+
+            const value = templateSelect.value;
+
+            if(value === 'modern'){
+
+                preview.className =
+                "bg-white text-black rounded-3xl shadow-2xl p-12 min-h-[1600px] sticky top-28 transition-all duration-500";
+
+            }
+
+            if(value === 'minimal'){
+
+                preview.className =
+                "bg-slate-50 text-black rounded-none shadow-lg p-16 min-h-[1600px] sticky top-28 transition-all duration-500";
+
+            }
+
+            if(value === 'executive'){
+
+                preview.className =
+                "bg-gray-100 text-black border-l-[12px] border-cyan-600 rounded-2xl shadow-2xl p-12 min-h-[1600px] sticky top-28 transition-all duration-500";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

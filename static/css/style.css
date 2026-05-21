@@ -1,0 +1,338 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* =========================================
+   BODY
+========================================= */
+
+body{
+
+    font-family:'Inter',sans-serif;
+
+    background:
+    radial-gradient(circle at top left,#0f172a 0%,#020617 45%),
+    radial-gradient(circle at bottom right,#111827 0%,#000000 60%);
+
+    color:white;
+
+    overflow-x:hidden;
+}
+
+/* =========================================
+   SMOOTH SCROLL
+========================================= */
+
+html{
+
+    scroll-behavior:smooth;
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar{
+
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+
+    background:#020617;
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#06b6d4;
+
+    border-radius:999px;
+}
+
+/* =========================================
+   GLASS EFFECT
+========================================= */
+
+.glass{
+
+    background:rgba(255,255,255,0.05);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    box-shadow:
+    0 10px 40px rgba(0,0,0,0.4);
+
+    border-radius:28px;
+}
+
+/* =========================================
+   PREMIUM BUTTONS
+========================================= */
+
+.btn-glow{
+
+    transition:0.35s ease;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.btn-glow:hover{
+
+    transform:translateY(-3px) scale(1.03);
+
+    box-shadow:
+    0 15px 35px rgba(34,211,238,0.35);
+}
+
+/* =========================================
+   HERO TITLE
+========================================= */
+
+.hero-title{
+
+    font-size:72px;
+
+    font-weight:900;
+
+    line-height:1.1;
+
+    letter-spacing:-2px;
+}
+
+.gradient-text{
+
+    background:
+    linear-gradient(
+        to right,
+        #22d3ee,
+        #a855f7
+    );
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+}
+
+/* =========================================
+   PREMIUM CARD
+========================================= */
+
+.premium-card{
+
+    background:
+    rgba(255,255,255,0.04);
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(18px);
+
+    border-radius:30px;
+
+    transition:0.4s ease;
+
+    overflow:hidden;
+
+    position:relative;
+}
+
+.premium-card:hover{
+
+    transform:translateY(-6px);
+
+    border-color:
+    rgba(34,211,238,0.35);
+
+    box-shadow:
+    0 20px 50px rgba(34,211,238,0.12);
+}
+
+/* =========================================
+   CYAN GLOW
+========================================= */
+
+.cyan-glow{
+
+    position:absolute;
+
+    width:450px;
+    height:450px;
+
+    background:
+    rgba(34,211,238,0.10);
+
+    filter:blur(120px);
+
+    border-radius:50%;
+
+    z-index:-1;
+}
+
+/* =========================================
+   PURPLE GLOW
+========================================= */
+
+.purple-glow{
+
+    position:absolute;
+
+    width:450px;
+    height:450px;
+
+    background:
+    rgba(168,85,247,0.10);
+
+    filter:blur(120px);
+
+    border-radius:50%;
+
+    z-index:-1;
+}
+
+/* =========================================
+   INPUTS
+========================================= */
+
+input,
+textarea{
+
+    transition:0.3s ease !important;
+}
+
+input:focus,
+textarea:focus{
+
+    transform:scale(1.01);
+
+    box-shadow:
+    0 0 25px rgba(34,211,238,0.15);
+}
+
+/* =========================================
+   AI SECTION
+========================================= */
+
+.ai-output{
+
+    line-height:2.1;
+
+    white-space:pre-line;
+
+    color:#e2e8f0;
+}
+
+/* =========================================
+   TAGS
+========================================= */
+
+.skill-tag{
+
+    background:
+    rgba(34,211,238,0.12);
+
+    color:#67e8f9;
+
+    border:
+    1px solid rgba(34,211,238,0.15);
+
+    transition:0.3s ease;
+}
+
+.skill-tag:hover{
+
+    background:
+    rgba(34,211,238,0.22);
+
+    transform:translateY(-2px);
+}
+
+/* =========================================
+   ANIMATION
+========================================= */
+
+.fade-up{
+
+    animation:fadeUp 0.9s ease;
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+    }
+}
+
+/* =========================================
+   JOB CARD EFFECT
+========================================= */
+
+.job-card{
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.job-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(34,211,238,0.08),
+        rgba(168,85,247,0.03)
+    );
+
+    opacity:0;
+
+    transition:0.4s ease;
+}
+
+.job-card:hover::before{
+
+    opacity:1;
+}
+
+/* =========================================
+   NAVBAR BLUR
+========================================= */
+
+.nav-blur{
+
+    background:
+    rgba(2,6,23,0.6);
+
+    backdrop-filter:blur(20px);
+
+    border-bottom:
+    1px solid rgba(255,255,255,0.06);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width:768px){
+
+    .hero-title{
+
+        font-size:42px;
+    }
+}

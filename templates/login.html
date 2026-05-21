@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login</title>
+<script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-slate-900 flex justify-center items-center h-screen text-white">
+
+    <form method="POST"
+          class="bg-slate-800 p-10 rounded-2xl w-96 shadow-2xl">
+
+        <h2 class="text-3xl font-bold mb-6 text-center text-cyan-400">
+            Login
+        </h2>
+
+        <input type="email"
+               name="email"
+               placeholder="Enter Email"
+               required
+               class="w-full p-3 mb-4 rounded-lg bg-slate-700 outline-none">
+
+        <input type="password"
+               name="password"
+               placeholder="Enter Password"
+               required
+               class="w-full p-3 mb-6 rounded-lg bg-slate-700 outline-none">
+
+        <button type="submit"
+                class="w-full bg-cyan-500 hover:bg-cyan-400 p-3 rounded-lg transition duration-300">
+
+            Login
+
+        </button>
+
+        <a href="/register"
+           class="block text-center mt-5 text-cyan-400 hover:text-cyan-300">
+
+            Create New Account
+
+        </a>
+
+    </form>
+
+</body>
+
+</html>

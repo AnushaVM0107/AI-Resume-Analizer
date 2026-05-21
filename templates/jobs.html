@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Live Job Recommendations</title>
+<script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="bg-gradient-to-br from-slate-950 via-black to-slate-900 text-white min-h-screen">
+<!-- TOP NAV -->
+
+<div class="flex justify-between items-center p-8">
+
+    <a href="/dashboard"
+       class="bg-cyan-500 hover:bg-cyan-400 px-6 py-3 rounded-2xl text-lg font-bold transition">
+
+        ← Back to Dashboard
+
+    </a>
+
+</div>
+    <div class="max-w-7xl mx-auto p-10">
+
+        <!-- HEADER -->
+
+        <div class="mb-12">
+
+            <h1 class="text-6xl font-black text-cyan-400 mb-4">
+                Live Job Recommendations
+            </h1>
+
+            <p class="text-gray-400 text-xl">
+                AI-powered opportunities based on your resume skills
+            </p>
+
+        </div>
+
+        <!-- SEARCH INFO -->
+
+        <div class="bg-white/5 backdrop-blur-xl border border-white/10 p-6 rounded-3xl mb-10">
+
+            <p class="text-xl">
+
+                Recommended jobs for:
+                <span class="text-cyan-400 font-bold">
+
+                    {{ search_query }}
+
+                </span>
+
+            </p>
+
+        </div>
+        <!-- DOMAIN SELECTOR -->
+
+<div class="flex flex-wrap gap-4 mb-10">
+
+    <a href="/jobs?domain=python"
+       class="bg-cyan-500 hover:bg-cyan-400 px-5 py-3 rounded-2xl font-bold">
+
+        Python
+
+    </a>
+
+    <a href="/jobs?domain=java"
+       class="bg-orange-500 hover:bg-orange-400 px-5 py-3 rounded-2xl font-bold">
+
+        Java
+
+    </a>
+
+    <a href="/jobs?domain=react"
+       class="bg-blue-500 hover:bg-blue-400 px-5 py-3 rounded-2xl font-bold">
+
+        Frontend
+
+    </a>
+
+    <a href="/jobs?domain=devops"
+       class="bg-green-500 hover:bg-green-400 px-5 py-3 rounded-2xl font-bold">
+
+        DevOps
+
+    </a>
+
+    <a href="/jobs?domain=machine learning"
+       class="bg-purple-500 hover:bg-purple-400 px-5 py-3 rounded-2xl font-bold">
+
+        AI / ML
+
+    </a>
+
+    <a href="/jobs?domain=data science"
+       class="bg-pink-500 hover:bg-pink-400 px-5 py-3 rounded-2xl font-bold">
+
+        Data Science
+
+    </a>
+
+</div>
+
+        <!-- JOBS GRID -->
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            {% for job in jobs %}
+
+            <div class="bg-white/5 backdrop-blur-xl border border-white/10 p-8 rounded-3xl">
+
+                <h2 class="text-3xl font-bold mb-4">
+
+                    {{ job.title }}
+
+                </h2>
+
+                <p class="text-cyan-400 text-xl mb-4">
+
+                    {{ job.company.display_name }}
+
+                </p>
+
+                <p class="text-gray-300 mb-4">
+
+                    📍 {{ job.location.display_name }}
+
+                </p>
+
+                <p class="text-green-400 text-lg mb-6">
+
+                    💰 ₹{{ job.salary_min }} - ₹{{ job.salary_max }}
+
+                </p>
+
+                <a href="{{ job.redirect_url }}"
+                   target="_blank"
+                   class="bg-cyan-500 hover:bg-cyan-400 px-6 py-3 rounded-2xl text-lg font-bold transition inline-block">
+
+                    Apply Now
+
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
